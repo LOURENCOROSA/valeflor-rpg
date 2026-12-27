@@ -145,7 +145,7 @@ export async function loadAssetLibrary(
 
   const charPromises = CHARACTER_MODELS.map(async (name) => {
     try {
-      const gltf = await gltfLoader.loadAsync(`/models/characters/${name}.glb`);
+      const gltf = await gltfLoader.loadAsync(`${import.meta.env.BASE_URL}models/characters/${name}.glb`);
       models.set(name, gltf);
     } catch {
       // Ignore missing optional model
@@ -156,7 +156,7 @@ export async function loadAssetLibrary(
 
   const medPromises = MEDIEVAL_MODELS.map(async (name) => {
     try {
-      const gltf = await gltfLoader.loadAsync(`/models/medieval/${name}.gltf`);
+      const gltf = await gltfLoader.loadAsync(`${import.meta.env.BASE_URL}models/medieval/${name}.gltf`);
       models.set(name, gltf);
     } catch {
       // Ignore missing optional model
@@ -166,7 +166,7 @@ export async function loadAssetLibrary(
   });
 
   const hdriPromise = rgbeLoader
-    .loadAsync('/textures/pbr/kloofendal_48d_partly_cloudy_puresky_1k.hdr')
+    .loadAsync(`${import.meta.env.BASE_URL}textures/pbr/kloofendal_48d_partly_cloudy_puresky_1k.hdr`)
     .then((tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
       hdri = tex;
@@ -183,8 +183,8 @@ export async function loadAssetLibrary(
   const pbrPromises = pbrSpecs.map(async (spec) => {
     try {
       const [albedo, normal] = await Promise.all([
-        loadImageTexture(texLoader, `/textures/pbr/${spec.key}_diff.jpg`, spec.rep, maxAniso, true),
-        loadImageTexture(texLoader, `/textures/pbr/${spec.key}_nor.jpg`, spec.rep, maxAniso, false),
+        loadImageTexture(texLoader, `${import.meta.env.BASE_URL}textures/pbr/${spec.key}_diff.jpg`, spec.rep, maxAniso, true),
+        loadImageTexture(texLoader, `${import.meta.env.BASE_URL}textures/pbr/${spec.key}_nor.jpg`, spec.rep, maxAniso, false),
       ]);
       pbr[spec.key] = { albedo, normal };
     } catch {
