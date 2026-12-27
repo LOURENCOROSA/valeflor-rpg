@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0d1710" />
+    <title>Valeflor: Crônicas da Ilha</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="loading">
+      <div class="load-card">
+        <div class="load-crest">⚔</div>
+        <h1>VALEFLOR</h1>
+        <p class="load-sub">Crônicas da Ilha</p>
+        <div class="load-bar-track">
+          <div id="load-bar" class="load-bar-fill"></div>
+        </div>
+        <p id="load-status" class="load-status">Soprando as brasas da estalagem...</p>
+      </div>
+    </div>
+
+    <canvas id="game"></canvas>
+    <div id="hud-root" class="bf"></div>
+    <div id="npc-layer" class="npc-layer"></div>
+    <div id="fx-layer" class="fx-layer"></div>
+    <div id="modal-root" class="bf"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

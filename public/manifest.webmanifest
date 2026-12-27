@@ -1,0 +1,10 @@
+{
+  "name": "Valeflor: Crônicas da Ilha",
+  "short_name": "Valeflor",
+  "description": "RPG de Ação 3D em mundo aberto na Ilha de Valeflor.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d1710",
+  "theme_color": "#0d1710"
+}
